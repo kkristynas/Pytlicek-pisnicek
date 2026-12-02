@@ -4,129 +4,90 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pytlíček písniček</title>
-<style>
-body {
-  margin: 0;
-  background: #f6f0e3;
-}
-iframe {
-  width: 100%;
-  height: 100dvh;
-  border: 0;
-  display: block;
-}
-</style>
 </head>
 <body>
-<iframe id="app" title="Pytlíček písniček"
-src="./pytlicek-cz-en%20%281%29.html"></iframe>
+<p>Načítám písničky…</p>
 <script>
-const app = document.getElementById('app');
+async function start() {
+  try {
+    const r = await fetch('./pytlicek-cz-en.html');
+    if (!r.ok) throw new Error('Soubor nenalezen');
+    let html = await r.text();
 
-app.addEventListener('load', () => {
-  const d = app.contentDocument;
+    const from = html.indexOf("if(page==='Můj pytlíček')t.append(check(");
+    const to = html.indexOf("g.append(t)", from);
 
-  function update() {
-    d.querySelectorAll('button').forEach(b => {
-      if (b.dataset.corner) return;
+    if (from < 0 || to < 0)
+      throw new Error('Kartičky nenalezeny');
 
-      const t = b.textContent.trim();
-      if (!/^[♡♥❤]/.test(t)) return;
+    html = html.slice(0, from) + `
+      if(page!=='Můj pytlíček')
+        t.append(btn('Zobrazit text',()=>openSong(s)));
 
-      let card = b.parentElement;
-      while (card && card !== d.body) {
-        if (card.querySelectorAll('img').length === 1 &&
-            card.querySelector('input[type="checkbox"]')) break;
-        card = card.parentElement;
+      let controls=el('div',undefined,'card-controls');
+
+      let included=!state.excluded.includes(s.id);
+      let favourite=state.favorites.includes(s.id);
+
+      let left=btn(included?'✓':'+',()=>{
+        toggle('excluded',s.id,included);
+        fill();
+      },'bag-icon');
+
+      let right=btn(favourite?'♥':'♡',()=>{
+        toggle('favorites',s.id,!favourite);
+        fill();
+      },'heart-icon');
+
+      left.title=lang==='en'
+        ?(included?'Remove from bag':'Add to bag')
+        :(included?'Vyřadit z pytlíčku':'Přidat do pytlíčku');
+
+      right.title=lang==='en'
+        ?(favourite?'Remove from favourites':'Add to favourites')
+        :(favourite?'Odebrat z oblíbených':'Přidat do oblíbených');
+
+      left.setAttribute('aria-label',left.title);
+      right.setAttribute('aria-label',right.title);
+      left.setAttribute('aria-pressed',included);
+      right.setAttribute('aria-pressed',favourite);
+
+      controls.append(left,right);
+      t.append(controls);
+    ` + html.slice(to);
+
+    html=html.replace('</style>',`
+      .card-controls {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        width:100%;
+        margin-top:auto;
       }
-
-      if (!card || card === d.body) return;
-
-      const check = card.querySelector('input[type="checkbox"]');
-      if (!check) return;
-
-      b.dataset.corner = '1';
-      b.title = t;
-      b.setAttribute('aria-label', t);
-      b.textContent = t.startsWith('♡') ? '♡' : '♥';
-
-      card.style.position = 'relative';
-      card.style.paddingBottom = '54px';
-
-      Object.assign(b.style, {
-        position: 'absolute',
-        bottom: '6px',
-        right: '8px',
-        width: '44px',
-        height: '44px',
-        padding: '0',
-        margin: '0',
-        border: 'none',
-        boxShadow: 'none',
-        background: 'transparent',
-        color: '#a34c4c',
-        fontSize: '30px',
-        lineHeight: '1',
-        zIndex: '5'
-      });
-
-      const plus = d.createElement('button');
-      plus.type = 'button';
-
-      Object.assign(plus.style, {
-        position: 'absolute',
-        bottom: '6px',
-        left: '8px',
-        width: '44px',
-        height: '44px',
-        padding: '0',
-        margin: '0',
-        border: 'none',
-        background: 'transparent',
-        color: '#52694e',
-        fontSize: '30px',
-        lineHeight: '1',
-        zIndex: '5'
-      });
-
-      function refresh() {
-        plus.textContent = check.checked ? '✓' : '⊕';
-        const en = d.documentElement.lang === 'en';
-        plus.title = check.checked
-          ? (en ? 'Remove from bag' : 'Vyřadit z pytlíčku')
-          : (en ? 'Add to bag' : 'Přidat do pytlíčku');
-        plus.setAttribute('aria-label', plus.title);
-        plus.setAttribute('aria-pressed', String(check.checked));
+      .tile .card-controls button {
+        width:44px;
+        height:44px;
+        font-size:30px;
+        line-height:1;
+        padding:0;
+        border:0;
+        background:transparent;
+        box-shadow:none;
       }
+      .bag-icon {color:#53694d}
+      .heart-icon {color:#a34848}
+      </style>`);
 
-      plus.addEventListener('click', e => {
-        e.stopPropagation();
-        check.click();
-        refresh();
-      });
+    html=html.replace('</footer>',' · v6</footer>');
 
-      check.addEventListener('change', refresh);
-
-      const label = check.closest('label');
-      if (label) {
-        label.style.display = 'none';
-      } else {
-        check.style.display = 'none';
-      }
-
-      card.appendChild(plus);
-      refresh();
-    });
+    document.open();
+    document.write(html);
+    document.close();
+  } catch(e) {
+    document.body.textContent=e.message;
   }
-
-  const observer = new MutationObserver(update);
-  observer.observe(d.body, {
-    childList: true,
-    subtree: true
-  });
-
-  update();
-});
+}
+start();
 </script>
 </body>
 </html>
