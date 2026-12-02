@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -8,108 +9,272 @@
 <body>
 <p>Načítám písničky…</p>
 <script>
-async function start() {
-  try {
-    const r = await fetch('./pytlicek-cz-en.html', {
-      cache:'no-store'
-    });
-    if (!r.ok) throw new Error('Soubor nenalezen');
-    let html = await r.text();
+async function start(){
+try {
+const r=await fetch('./pytlicek-cz-en.html',{cache:'no-store'});
+if(!r.ok)throw new Error('Soubor nenalezen');
+let html=await r.text();
 
-    const marker = "const key='pytlicek-v2';";
-    if (!html.includes(marker))
-      throw new Error('Databáze nenalezena');
+const names={
+35:'Až já budu velká',
+36:'Cib, cib, cibulenka',
+39:'Jedna, dvě, tři, čtyři, pět, cos to, Janku, cos to sněd?',
+40:'Kalamajka, mik, mik, mik',
+41:'Když jsem já sloužil'
+};
 
-    html = html.replace(marker, `
-      const correctedNames = {
-        35:'Až já budu velká',
-        36:'Cib, cib, cibulenka',
-        39:'Jedna, dvě, tři, čtyři, pět, cos to, Janku, cos to sněd?',
-        40:'Kalamajka, mik, mik, mik',
-        41:'Když jsem já sloužil'
-      };
+const texts={
+3:`Šel zahradník do zahrady,
+s motykou, s motykou.
+Vykopal tam rozmarýnu,
+velikou, velikou.
 
-      for (const s of songs) {
-        if (correctedNames[s.id]) {
-          s.name = correctedNames[s.id];
-        }
-      }
+Nebyla to rozmarýna,
+byl to křen, byl to křen.
+Vyhodil ho zahradníček
+oknem ven, oknem ven.`,
 
-      ${marker}
-    `);
+6:`Běží liška k Táboru,
+nese pytel zázvoru.
+Ježek za ní pospíchá,
+že jí pytel rozpíchá.
 
-    const from = html.indexOf("if(page==='Můj pytlíček')t.append(check(");
-    const to = html.indexOf("g.append(t)",from);
+Běž, zajíčku, běž za ní,
+pober jí to koření.
+Liška se mu schovala,
+ještě se mu vysmála.`,
 
-    if (from < 0 || to < 0)
-      throw new Error('Kartičky nenalezeny');
+10:`Utíkej, Káčo, utíkej, utíkej,
+honí tě kocour divokej, divokej,
+honí tě kocour divokej.
 
-    html = html.slice(0,from) + `
-      if(page!=='Můj pytlíček')
-        t.append(btn('Zobrazit text',()=>openSong(s)));
+Káča utíká, co může, co může,
+kocour ji chytit nemůže, nemůže,
+kocour ji chytit nemůže.`,
 
-      let controls=el('div',undefined,'card-controls');
-      let included=!state.excluded.includes(s.id);
-      let favourite=state.favorites.includes(s.id);
+18:`Okolo Hradce,
+v malé zahrádce,
+rostou tam tři růže.
 
-      let left=btn(included?'✓':'+',()=>{
-        toggle('excluded',s.id,included);
-        fill();
-      },'bag-icon');
+Jedna je červená,
+druhá je bílá,
+třetí kvete modře.
 
-      let right=btn(favourite?'♥':'♡',()=>{
-        toggle('favorites',s.id,!favourite);
-        fill();
-      },'heart-icon');
+Jedna je červená,
+druhá je bílá,
+třetí kvete modře.`,
 
-      left.title=lang==='en'
-        ?(included?'Remove from bag':'Add to bag')
-        :(included?'Vyřadit z pytlíčku':'Přidat do pytlíčku');
+20:`Když jsem husy pásala,
+zimou jsem se třásala.
 
-      right.title=lang==='en'
-        ?(favourite?'Remove from favourites':'Add to favourites')
-        :(favourite?'Odebrat z oblíbených':'Přidat do oblíbených');
+Teď už husy nepasu
+a zimou se netřasu.`,
 
-      left.setAttribute('aria-label',left.title);
-      right.setAttribute('aria-label',right.title);
-      left.setAttribute('aria-pressed',included);
-      right.setAttribute('aria-pressed',favourite);
+21:`Pod naším okýnkem rostou tam dvě růže,
+pod naším okýnkem roste tam štěp.
 
-      controls.append(left,right);
-      t.append(controls);
-    ` + html.slice(to);
+Jsou na něm jablíčka, trhá je Ančička,
+jsou dobrá, jsou sladká, jsou jako med.`,
 
-    html=html.replace('</style>',`
-      .card-controls {
-        display:flex;
-        justify-content:space-between;
-        align-items:center;
-        width:100%;
-        margin-top:auto;
-      }
-      .tile .card-controls button {
-        width:44px;
-        height:44px;
-        font-size:30px;
-        line-height:1;
-        padding:0;
-        border:0;
-        background:transparent;
-        box-shadow:none;
-      }
-      .bag-icon {color:#53694d}
-      .heart-icon {color:#a34848}
-      </style>`);
+25:`Jede, jede poštovský panáček,
+jede, jede poštovský pán.
+Vpředu má trubičku,
+vzadu má truhličku,
+jede, jede do Rokycan.
 
-    html=html.replace('</footer>',' · v8</footer>');
+Jede, jede poštovský panáček,
+jede, jede poštovský pán.
+Má vrané koníčky
+a na nich rolničky,
+jede, jede do Rokycan.`,
 
-    document.open();
-    document.write(html);
-    document.close();
+30:`Travička zelená, to je moje potěšení.
+Travička zelená, to je moje peřina.
+Když si smyslím, na ni lehnu.
+Když si smyslím, na ni sednu.
+Travička zelená, to je moje peřina.
 
-  } catch(e) {
-    document.body.textContent=e.message;
-  }
+Travička zelená, to je moje potěšení.
+Travička zelená, to je moje peřina.
+Jen se zjara začne pučit,
+nechci já se doma učit.
+Travička zelená, to je moje peřina.`,
+
+32:`Houpy, houpy,
+kočka snědla kroupy.
+Koťata se hněvala,
+že jim taky nedala.`,
+
+34:`Já do lesa nepojedu, já do lesa nepůjdu,
+kdyby na mě hajný přišel, on by mě vzal sekeru.
+
+Sekera je za dva zlatý a topůrko za tolar,
+kdyby na mě hajný přišel, on by mně to všecko vzal.`,
+
+36:`Cib, cib, cibulenka,
+mak, mak, makulenka.
+
+Když jsem byla maličká,
+chovala mě matička,
+a teď, když jsem veliká,
+musím chovat Jeníka.`,
+
+42:`Kočka leze dírou, pes oknem, pes oknem.
+Nebude-li pršet, nezmoknem,
+nebude-li pršet, nezmoknem.
+
+A když bude pršet, zmokneme, zmokneme.
+Na sluníčku zase uschneme,
+na sluníčku zase uschneme.`,
+
+46:`Pec nám spadla, pec nám spadla,
+kdopak nám ji postaví?
+Starý pecař není doma
+a mladý to neumí.
+
+Pošleme si pro kováře,
+ten má velké kladivo,
+dá do toho čtyři rány
+a už je to hotovo.`,
+
+48:`Prší, prší, jen se leje,
+kam koníčky pojedeme?
+Pojedeme na luka,
+až kukačka zakuká.
+
+Kukačka už zakukala,
+má panenka zaplakala,
+kukačko, už nekukej,
+má panenko, neplakej.`,
+
+49:`Skákal pes přes oves,
+přes zelenou louku.
+Šel za ním myslivec,
+péro na klobouku.
+
+Pejsku náš, co děláš,
+že tak vesel skáčeš?
+Řekl bych vám, nevím sám,
+hop a skákal dále.`,
+
+54:`Pásla ovečky v zeleném háječku,
+pásla ovečky v černém lese.
+
+Já na ni: dupy, dupy, dup,
+ona zas: cupy, cupy, cup.
+
+Houfem, ovečky, seberte se všecky,
+houfem, ovečky, seberte se.
+
+Pásla ovečky v zeleném háječku,
+pásla ovečky v černém lese.
+
+Já na ni: pomaloučku jen,
+ona že z háje musí ven.
+
+Houfem, ovečky, seberte se všecky,
+houfem, ovečky, seberte se.`
+};
+
+const marker="const key='pytlicek-v2';";
+if(!html.includes(marker))
+throw new Error('Databáze nenalezena');
+
+html=html.replace(marker,`
+const correctedNames=${JSON.stringify(names)};
+const lyrics=${JSON.stringify(texts)};
+
+for(const s of songs){
+if(correctedNames[s.id])
+s.name=correctedNames[s.id];
+
+s.text=lyrics[s.id]||'';
+s.author=lyrics[s.id]?'Česká lidová':'';
+s.source=lyrics[s.id]?'Tradiční znění – uživatelská verze':'';
+s.rights=lyrics[s.id]?'Lidová tvorba':'K ověření';
+}
+
+${marker}
+`);
+
+const from=html.indexOf("if(page==='Můj pytlíček')t.append(check(");
+const to=html.indexOf("g.append(t)",from);
+if(from<0||to<0)
+throw new Error('Kartičky nenalezeny');
+
+html=html.slice(0,from)+`
+if(page!=='Můj pytlíček')
+t.append(btn('Zobrazit text',()=>openSong(s)));
+
+let controls=el('div',undefined,'card-controls');
+let included=!state.excluded.includes(s.id);
+let favourite=state.favorites.includes(s.id);
+
+let left=btn(included?'✓':'+',()=>{
+toggle('excluded',s.id,included);
+fill();
+},'bag-icon');
+
+let right=btn(favourite?'♥':'♡',()=>{
+toggle('favorites',s.id,!favourite);
+fill();
+},'heart-icon');
+
+left.title=lang==='en'?
+(included?'Remove from bag':'Add to bag'):
+(included?'Vyřadit z pytlíčku':'Přidat do pytlíčku');
+
+right.title=lang==='en'?
+(favourite?'Remove from favourites':'Add to favourites'):
+(favourite?'Odebrat z oblíbených':'Přidat do oblíbených');
+
+left.setAttribute('aria-label',left.title);
+right.setAttribute('aria-label',right.title);
+left.setAttribute('aria-pressed',included);
+right.setAttribute('aria-pressed',favourite);
+
+controls.append(left,right);
+t.append(controls);
+`+html.slice(to);
+
+html=html.replace('</style>',`
+.card-controls{
+display:flex;
+justify-content:space-between;
+align-items:center;
+width:100%;
+margin-top:auto;
+}
+.tile .card-controls button{
+width:44px;
+height:44px;
+font-size:30px;
+line-height:1;
+padding:0;
+border:0;
+background:transparent;
+box-shadow:none;
+}
+.bag-icon{color:#53694d}
+.heart-icon{color:#a34848}
+dialog pre{
+white-space:pre-wrap;
+overflow-wrap:break-word;
+font-family:inherit;
+font-size:16px;
+line-height:1.7;
+text-align:center;
+}
+</style>`);
+
+html=html.replace('</footer>',' · v9</footer>');
+document.open();
+document.write(html);
+document.close();
+
+}catch(e){
+document.body.textContent=e.message;
+}
 }
 start();
 </script>
