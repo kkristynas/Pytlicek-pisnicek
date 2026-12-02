@@ -14,18 +14,29 @@ async function start() {
     if (!r.ok) throw new Error('Soubor nenalezen');
     let html = await r.text();
 
+    const names = [
+      ['Černé oči, jděte spát','Cib, cib, cibulenka'],
+      ['Kominíček','Kalamajka, mik, mik, mik'],
+      ['Já mám koně','Až já budu velká'],
+      ['Jedna, dvě, tři, čtyři, pět (počítací říkanka)','Jedna, dvě, tři, čtyři, pět, cos to, Janku, cos to sněd?'],
+      ['Káčátko','Když jsem já sloužil']
+    ];
+
+    for (const [oldName,newName] of names) {
+      html = html.split(oldName).join(newName);
+    }
+
     const from = html.indexOf("if(page==='Můj pytlíček')t.append(check(");
-    const to = html.indexOf("g.append(t)", from);
+    const to = html.indexOf("g.append(t)",from);
 
     if (from < 0 || to < 0)
       throw new Error('Kartičky nenalezeny');
 
-    html = html.slice(0, from) + `
+    html = html.slice(0,from) + `
       if(page!=='Můj pytlíček')
-        t.append(btn('Zobrazit text',()=>openSong(s)));
+        t.append(btn(lang==='en'?'Show lyrics':'Zobrazit text',()=>openSong(s)));
 
       let controls=el('div',undefined,'card-controls');
-
       let included=!state.excluded.includes(s.id);
       let favourite=state.favorites.includes(s.id);
 
@@ -78,11 +89,12 @@ async function start() {
       .heart-icon {color:#a34848}
       </style>`);
 
-    html=html.replace('</footer>',' · v6</footer>');
+    html=html.replace('</footer>',' · v7</footer>');
 
     document.open();
     document.write(html);
     document.close();
+
   } catch(e) {
     document.body.textContent=e.message;
   }
