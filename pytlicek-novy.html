@@ -4,27 +4,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pytlíček písniček</title>
+<style>
+body {margin:0;background:#f6f0e3}
+iframe {width:100%;height:100dvh;border:0;display:block}
+</style>
 </head>
 <body>
-<p>Načítám pytlíček písniček…</p>
+<iframe id="app" title="Pytlíček písniček"
+src="./pytlicek-cz-en%20%281%29.html"></iframe>
 <script>
-async function start() {
-  try {
-    const response = await fetch('./pytlicek-cz-en.html');
-    if (!response.ok) throw new Error();
-    let html = await response.text();
-    const original = "v=>toggle('excluded',s.id,!v)));else";
-    const replacement = "v=>toggle('excluded',s.id,!v)),btn(state.favorites.includes(s.id)?'♥ Oblíbená':'♡ Oblíbit',()=>{toggle('favorites',s.id,!state.favorites.includes(s.id));fill()}));else";
-    if (!html.includes(original)) throw new Error();
-    html = html.replace(original, replacement);
-    document.open();
-    document.write(html);
-    document.close();
-  } catch (error) {
-    document.body.textContent = 'Pytlíček se nepodařilo načíst.';
+const app = document.getElementById('app');
+app.addEventListener('load', () => {
+  const d = app.contentDocument;
+  function update() {
+    d.querySelectorAll('button').forEach(b => {
+      const t = b.textContent.trim();
+      if (!/^[♡♥]/.test(t)) return;
+      const card = b.parentElement;
+      if (!card.querySelector('img') ||
+          !card.querySelector('input[type="checkbox"]')) return;
+      if (b.dataset.corner) return;
+      b.dataset.corner = '1';
+      b.title = t;
+      b.setAttribute('aria-label', t);
+      card.style.position = 'relative';
+      Object.assign(b.style, {
+        position:'absolute',
+        top:'6px',
+        right:'6px',
+        width:'40px',
+        height:'40px',
+        padding:'0',
+        border:'none',
+        background:'transparent',
+        color:'#a34c4c',
+        fontSize:'28px',
+        zIndex:'5'
+      });
+      b.textContent = t.charAt(0);
+    });
   }
-}
-start();
+  new MutationObserver(update).observe(d.body, {
+    childList:true, subtree:true, characterData:true
+  });
+  update();
+});
 </script>
 </body>
 </html>
