@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pytlíček písniček</title>
+</head>
+<body>
+<p>Načítám pytlíček písniček…</p>
+<script>
+
+function enhance(){
+
+const css=document.createElement('style');
+
+css.textContent=`
+.magic-bag{
+display:block;
+width:min(260px,78vw);
+margin:12px auto;
+padding:0;
+border:0;
+background:transparent;
+box-shadow:none;
+cursor:pointer;
+transform-origin:50% 85%;
+}
+
+.magic-bag svg{
+width:100%;
+height:auto;
+display:block;
+}
+
+.bag-heading{
+text-align:center;
+font-size:28px;
+margin:20px 0 8px;
+}
+
+.bag-hint{
+text-align:center;
+font-style:italic;
+color:#80745e;
+font-size:16px;
+}
+
+.magic-bag.shaking{
+animation:shake .7s ease-in-out;
+}
+
+.magic-bag.opening{
+animation:opening .35s ease-out;
+}
+
+.magic-bag.opening .rope{
+opacity:.2;
+}
+
+.card-reveal{
+animation:reveal .6s ease-out;
+}
+
+@keyframes shake{
+0%,100%{transform:rotate(0)}
+15%,45%,75%{transform:rotate(-9deg)}
+30%,60%,90%{transform:rotate(9deg)}
+}
+
+@keyframes opening{
+50%{transform:scale(1.1,.93)}
+}
+
+@keyframes reveal{
+from{opacity:0;transform:translateY(60px) scale(.85)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+.magic-bag,.card-reveal{
+animation:none!important;
+}
+}
+`;
+
+document.head.append(css);
+
+const song=songs.find(s=>s.id===53);
+
+if(song){
+song.text=[
+'Hlava, ramena, kolena, palce,',
+'kolena, palce, kolena, palce.',
+'Hlava, ramena, kolena, palce,',
+'oči, uši, pusa, nos!'
+].join('\n');
+
+song.author='';
+song.source='Tradičně užívaná česká verze';
+song.rights='Původ překladu k ověření';
+}
+
+let busy=false;
+
+function update(){
+
+if(page!=='Losování')return;
+
+const buttons=Array.from(
+main.querySelectorAll('button')
+);
+
+const original=buttons.find(b=>
+b.textContent.trim()===tr('Vylosovat kartičku')
+);
+
+if(!original)return;
+
+if(main.querySelector('.magic-bag'))return;
+
+const bag=document.createElement('button');
+
+bag.className='magic-bag';
+bag.type='button';
+bag.setAttribute('aria-label',
+tr('Vylosovat kartičku'));
+
+bag.innerHTML=`
+<svg viewBox="0 0 320 300"
+xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+<linearGradient id="linen" x2="1" y2=".2">
+<stop offset="0" stop-color="#ad9069"/>
+<stop offset=".4" stop-color="#e9d8b6"/>
+<stop offset=".7" stop-color="#d9c39d"/>
+<stop offset="1" stop-color="#b49a72"/>
+</linearGradient>
+
+<pattern id="fabric" width="4" height="4"
+patternUnits="userSpaceOnUse">
+<path d="M0 0H4 M0 0V4"
+stroke="#89714f" stroke-width=".5"
+opacity=".2"/>
+</pattern>
+</defs>
+
+<ellipse cx="160" cy="278"
+rx="110" ry="12"
+fill="#8d795a" opacity=".15"/>
+
+<path id="bagshape"
+d="M102 83
+Q79 54 80 28
+Q100 39 120 25
+Q140 39 160 27
+Q180 39 200 25
+Q220 39 240 28
+Q241 54 218 83
+C222 118 279 159 278 218
+Q276 273 160 273
+Q44 273 42 218
+C41 159 98 118 102 83Z"
+fill="url(#linen)"
+stroke="#ae946e"
+stroke-width="1.5"/>
+
+<use href="#bagshape" fill="url(#fabric)"/>
+
+<g stroke="#a68b65" stroke-width="2"
+opacity=".4" fill="none">
+<path d="M108 90Q78 155 82 246"/>
+<path d="M125 92Q105 160 114 260"/>
+<path d="M195 92Q215 160 206 260"/>
+<path d="M212 90Q242 155 238 246"/>
+</g>
+
+<g class="rope" stroke="#816747"
+stroke-width="4" fill="none"
+stroke-linecap="round">
+<path d="M103 79Q160 94 217 79"/>
+<path d="M102 86Q160 101 218 86"/>
+<path d="M216 83C274 22 292 92 219 86
+C280 133 278 151 219 87"/>
+</g>
+
+<g text-anchor="middle"
+font-family="Georgia" fill="#53694d">
+
+<text x="160" y="151" font-size="34">♫</text>
+
+<text x="160" y="186" font-size="26">
+Pytlíček
+</text>
+
+<text x="160" y="215" font-size="25">
+písniček
+</text>
+
+<text x="160" y="242" font-size="18"
+fill="#a65c48">❧ ❀ ❧</text>
+
+</g>
+</svg>
+`;
+
+original.style.display='none';
+
+const hero=main.querySelector('.hero');
+
+if(!current&&hero){
+
+hero.style.display='none';
+
+const heading=document.createElement('h2');
+
+heading.className='bag-heading';
+heading.textContent=tr('Co si dnes zazpíváme?');
+
+hero.after(heading);
+heading.after(bag);
+
+}else{
+
+original.before(bag);
+
+}
+
+const hint=document.createElement('p');
+
+hint.className='bag-hint';
+
+hint.textContent=lang==='en'?
+'Tap the bag to draw a card.':
+'Ťukni na pytlíček a vylosuj si kartičku.';
+
+bag.after(hint);
+
+bag.onclick=()=>{
+
+if(busy)return;
+
+busy=true;
+bag.classList.add('shaking');
+
+setTimeout(()=>{
+bag.classList.remove('shaking');
+bag.classList.add('opening');
+},700);
+
+setTimeout(()=>{
+
+busy=false;
+original.click();
+
+const card=main.querySelector('.hero');
+
+if(card)card.classList.add('card-reveal');
+
+},1050);
+
+};
+
+}
+
+const observer=new MutationObserver(update);
+
+observer.observe(main,{
+childList:true,
+subtree:true
+});
+
+render();
+update();
+
+}
+
+async function start(){
+
+try{
+
+const response=await fetch(
+'./pytlicek-novy.html',
+{cache:'no-store'}
+);
+
+if(!response.ok)
+throw new Error('Verze 10 nebyla nalezena');
+
+let source=await response.text();
+
+const marker='document.open();';
+
+if(!source.includes(marker))
+throw new Error('Verzi 10 nelze upravit');
+
+const extra='<scr'+'ipt>'+
+'try{('+enhance.toString()+')()}'+
+'catch(e){alert(e.message)}'+
+'</scr'+'ipt>';
+
+const patch=
+'html=html.replace("</body>",'+
+JSON.stringify(extra.replace(/</g,'<'))+
+'+"</body>");\n'+
+'html=html.replace(" · v10</footer>"," · v11</footer>");\n';
+
+source=source.replace(marker,
+()=>patch+marker);
+
+document.open();
+document.write(source);
+document.close();
+
+}catch(e){
+
+document.body.textContent=
+'Chyba: '+e.message;
+
+}
+
+}
+
+start();
+
+</script>
+</body>
+</html>
