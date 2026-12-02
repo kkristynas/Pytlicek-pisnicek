@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pytlíček písniček</title>
+</head>
+<body>
+<p>Načítám pytlíček písniček…</p>
+<script>
+async function start() {
+  try {
+    const response = await fetch('./pytlicek-cz-en.html');
+    if (!response.ok) throw new Error();
+    let html = await response.text();
+    const original = "v=>toggle('excluded',s.id,!v)));else";
+    const replacement = "v=>toggle('excluded',s.id,!v)),btn(state.favorites.includes(s.id)?'♥ Oblíbená':'♡ Oblíbit',()=>{toggle('favorites',s.id,!state.favorites.includes(s.id));fill()}));else";
+    if (!html.includes(original)) throw new Error();
+    html = html.replace(original, replacement);
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (error) {
+    document.body.textContent = 'Pytlíček se nepodařilo načíst.';
+  }
+}
+start();
+</script>
+</body>
+</html>
