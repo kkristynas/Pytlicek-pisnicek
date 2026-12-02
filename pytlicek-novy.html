@@ -10,21 +10,33 @@
 <script>
 async function start() {
   try {
-    const r = await fetch('./pytlicek-cz-en.html');
+    const r = await fetch('./pytlicek-cz-en.html', {
+      cache:'no-store'
+    });
     if (!r.ok) throw new Error('Soubor nenalezen');
     let html = await r.text();
 
-    const names = [
-      ['Černé oči, jděte spát','Cib, cib, cibulenka'],
-      ['Kominíček','Kalamajka, mik, mik, mik'],
-      ['Já mám koně','Až já budu velká'],
-      ['Jedna, dvě, tři, čtyři, pět (počítací říkanka)','Jedna, dvě, tři, čtyři, pět, cos to, Janku, cos to sněd?'],
-      ['Káčátko','Když jsem já sloužil']
-    ];
+    const marker = "const key='pytlicek-v2';";
+    if (!html.includes(marker))
+      throw new Error('Databáze nenalezena');
 
-    for (const [oldName,newName] of names) {
-      html = html.split(oldName).join(newName);
-    }
+    html = html.replace(marker, `
+      const correctedNames = {
+        35:'Až já budu velká',
+        36:'Cib, cib, cibulenka',
+        39:'Jedna, dvě, tři, čtyři, pět, cos to, Janku, cos to sněd?',
+        40:'Kalamajka, mik, mik, mik',
+        41:'Když jsem já sloužil'
+      };
+
+      for (const s of songs) {
+        if (correctedNames[s.id]) {
+          s.name = correctedNames[s.id];
+        }
+      }
+
+      ${marker}
+    `);
 
     const from = html.indexOf("if(page==='Můj pytlíček')t.append(check(");
     const to = html.indexOf("g.append(t)",from);
@@ -34,7 +46,7 @@ async function start() {
 
     html = html.slice(0,from) + `
       if(page!=='Můj pytlíček')
-        t.append(btn(lang==='en'?'Show lyrics':'Zobrazit text',()=>openSong(s)));
+        t.append(btn('Zobrazit text',()=>openSong(s)));
 
       let controls=el('div',undefined,'card-controls');
       let included=!state.excluded.includes(s.id);
@@ -89,7 +101,7 @@ async function start() {
       .heart-icon {color:#a34848}
       </style>`);
 
-    html=html.replace('</footer>',' · v7</footer>');
+    html=html.replace('</footer>',' · v8</footer>');
 
     document.open();
     document.write(html);
