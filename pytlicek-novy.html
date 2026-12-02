@@ -10,7 +10,7 @@
 <p>Načítám písničky…</p>
 <script>
 async function start(){
-try {
+try{
 const r=await fetch('./pytlicek-cz-en.html',{cache:'no-store'});
 if(!r.ok)throw new Error('Soubor nenalezen');
 let html=await r.text();
@@ -24,6 +24,7 @@ const names={
 };
 
 const texts={
+
 3:`Šel zahradník do zahrady,
 s motykou, s motykou.
 Vykopal tam rozmarýnu,
@@ -33,6 +34,17 @@ Nebyla to rozmarýna,
 byl to křen, byl to křen.
 Vyhodil ho zahradníček
 oknem ven, oknem ven.`,
+
+5:`Vařila myšička kašičku
+na zeleném rendlíčku.
+
+Tomu dala,
+tomu ryby,
+tomu raky,
+tomu taky.
+
+A na toho malého nezbylo nic.
+Tak utíkal do komůrky.`,
 
 6:`Běží liška k Táboru,
 nese pytel zázvoru.
@@ -44,6 +56,31 @@ pober jí to koření.
 Liška se mu schovala,
 ještě se mu vysmála.`,
 
+7:`Kolo, kolo mlýnský,
+za čtyři rýnský…
+Kolo se nám polámalo,
+mnoho škody nadělalo,
+udělalo bác!
+
+Vezmeme si hoblík, pilku,
+zahrajem si ještě chvilku.
+Až to všechno spravíme,
+tak se tákhle zatočíme.`,
+
+8:`Šla Nanynka do zelí, do zelí, do zelí,
+natrhala lupení, lupeníčka.
+Přišel za ní Pepíček,
+rozšlapal jí košíček.
+Ty, ty, ty, ty, ty, ty,
+ty to budeš platiti.
+
+Já to platit nebudu, nebudu, nebudu,
+radši se dám na vojnu, na vojničku.
+Na vojnu se nedávej,
+truc rodičům nedělej.
+Udělám, udělám,
+na vojnu se přece dám.`,
+
 10:`Utíkej, Káčo, utíkej, utíkej,
 honí tě kocour divokej, divokej,
 honí tě kocour divokej.
@@ -51,6 +88,36 @@ honí tě kocour divokej.
 Káča utíká, co může, co může,
 kocour ji chytit nemůže, nemůže,
 kocour ji chytit nemůže.`,
+
+11:`Á, bé, cé, dé, kočka přede.
+Kocour motá, pes počítá,
+kolik nití do desíti.`,
+
+12:`Vyletěla holubička ze skály, ze skály,
+probudila modré oči ze spaní,
+probudila modré oči ze spaní.
+
+Kdyby byly modré oči nespaly, nespaly,
+byly by tu holubičku dostaly,
+byly by tu holubičku dostaly, dostaly.
+
+Nebyla to holubička, byl to pták, byl to pták,
+když mně nechceš, má panenko, nechej tak,
+když mně nechceš, má panenko, nechej tak.`,
+
+15:`Na tom pražským mostě,
+rozmarýnka roste,
+žádnej ji tam nezalejvá,
+ona sama roste,
+žádnej ji tam nezalejvá,
+ona sama roste.
+
+Já tam tudy půjdu,
+zalejvat ji budu,
+ona se mi zazelená,
+já ji trhat budu,
+ona se mi zazelená,
+já ji trhat budu.`,
 
 18:`Okolo Hradce,
 v malé zahrádce,
@@ -64,6 +131,15 @@ Jedna je červená,
 druhá je bílá,
 třetí kvete modře.`,
 
+19:`Koulelo se, koulelo, červené jablíčko,
+komu ty se dostaneš, má zlatá Ančičko?
+
+Koulely se, koulely dvě naproti sobě,
+komu bych se dostala, než, Jeníčku, tobě.
+
+Komu bych se dostala, než, můj milej, tobě,
+ty jsi hezkej, já taky, šikneme se k sobě.`,
+
 20:`Když jsem husy pásala,
 zimou jsem se třásala.
 
@@ -75,6 +151,27 @@ pod naším okýnkem roste tam štěp.
 
 Jsou na něm jablíčka, trhá je Ančička,
 jsou dobrá, jsou sladká, jsou jako med.`,
+
+24:`Na tý louce zelený,
+pasou se tam jeleni,
+pase je tam mysliveček
+v kamizolce zelený, zelený,
+pase je tam mysliveček
+v kamizolce zelený.
+
+Počkej na mě, má milá,
+zastřelím ti jelena,
+aby se ti zalíbila
+kamizolka zelená, zelená,
+aby se ti zalíbila
+kamizolka zelená.
+
+Počkej na mě, mé srdce,
+zastřelím ti zajíce,
+aby se ti zalíbila
+myslivecká čepice, čepice,
+aby se ti zalíbila
+myslivecká čepice.`,
 
 25:`Jede, jede poštovský panáček,
 jede, jede poštovský pán.
@@ -88,6 +185,40 @@ Má vrané koníčky
 a na nich rolničky,
 jede, jede do Rokycan.`,
 
+27:`Byl jednou jeden domeček
+a v tom domečku stoleček
+a na stolečku mistička
+a v té mističce vodička
+a v té vodičce rybička.
+
+Kde je ta ryba?
+Kočka ji snědla.
+
+Kde je ta kočka?
+V lesy se zaběhla.
+
+Kde jsou ty lesy?
+Na prach shořely.
+
+Kde je ten prach?
+Voda ho vzala.
+
+Kde je ta voda?
+Voli ji vypili.
+
+Kde jsou ti voli?
+Páni je snědli.
+
+Kde jsou ti páni?
+Na hřbitově zakopáni.`,
+
+28:`Zlatá brána otevřená,
+zlatým klíčem odemčená.
+Kdo do ní vejde,
+tomu hlava sejde.
+Ať je to ten nebo ten,
+praštíme ho koštětem.`,
+
 30:`Travička zelená, to je moje potěšení.
 Travička zelená, to je moje peřina.
 Když si smyslím, na ni lehnu.
@@ -100,16 +231,56 @@ Jen se zjara začne pučit,
 nechci já se doma učit.
 Travička zelená, to je moje peřina.`,
 
+31:`Holka modrooká, nesedávej u potoka,
+holka modrooká, nesedávej tam.
+
+V potoce se voda točí, podemele tvoje oči,
+holka modrooká, nesedávej tam.
+
+V potoce je velká voda, vezme-li tě, bude škoda,
+holka modrooká, nesedávej tam.
+
+V potoce je hastrmánek, zatahá tě za copánek,
+holka modrooká, nesedávej tam.`,
+
 32:`Houpy, houpy,
 kočka snědla kroupy.
 Koťata se hněvala,
 že jim taky nedala.`,
+
+33:`Já mám koně, vraný koně, to jsou koně mí,
+já mám koně, vraný koně, to jsou koně mí.
+Když já jim dám ovsa, oni skáčou hopsa,
+já mám koně, vraný koně, to jsou koně mí.
+
+Já mám koně, vraný koně, to jsou koně mí,
+já mám koně, vraný koně, to jsou koně mí.
+Když já jim dám obroku, oni skáčou do skoku,
+já mám koně, vraný koně, to jsou koně mí.
+
+Já mám koně, vraný koně, to jsou koně mí,
+já mám koně, vraný koně, to jsou koně mí.
+Když já jim dám jetele, oni skáčou vesele,
+já mám koně, vraný koně, to jsou koně mí.
+
+Já mám koně, vraný koně, to jsou koně mí,
+když já jim dám jetele, oni skáčou vesele,
+já mám koně, vraný koně, to jsou koně mí,
+to jsou koně mí, to jsou koně mí.`,
 
 34:`Já do lesa nepojedu, já do lesa nepůjdu,
 kdyby na mě hajný přišel, on by mě vzal sekeru.
 
 Sekera je za dva zlatý a topůrko za tolar,
 kdyby na mě hajný přišel, on by mně to všecko vzal.`,
+
+35:`Až já budu velká, bude ze mě selka,
+přijďte k nám, já vám dám plný krajáč mléka,
+přijďte k nám, já vám dám plný krajáč mléka.
+
+Kyselého nemám, sladkého vám nedám,
+běžte pryč, běžte pryč, já vás ani neznám,
+běžte pryč, běžte pryč, já vás ani neznám.`,
 
 36:`Cib, cib, cibulenka,
 mak, mak, makulenka.
@@ -119,6 +290,64 @@ chovala mě matička,
 a teď, když jsem veliká,
 musím chovat Jeníka.`,
 
+37:['sejou','roste','kvete','lámou','melou','jedí'].map(v=>
+`Čížečku, čížečku, ptáčku maličký,
+pověz mi, čížečku, jak ${v} mák?
+Aj tak, tak ${v} mák, aj tak, tak ${v} mák,
+aj tak, tak ${v} mák, tak ${v} mák.`
+).join('\n\n'),
+
+38:`Foukej, foukej, větříčku,
+shoď mi jednu hruštičku.
+
+Shoď mi jednu nebo dvě,
+budou sladké obě dvě.`,
+
+40:`Kalamajka, mik, mik, mik,
+oženil se kominík,
+vzal si ženu Elišku
+v roztrhaném kožíšku.
+
+Kalamajka pěkná věc,
+když je zima, šup za pec,
+když je teplo, šup dolů,
+kalamajku tancuju.`,
+
+41:(()=>{
+const years=[
+'první','druhé','třetí','čtvrté',
+'páté','šesté','sedmé','osmé','deváté'
+];
+const gifts=[
+'kuřátko','kachničku','husičku',
+'vepříka','telátko','kravičku',
+'volečka','botičky','panenku'
+];
+const lines=[
+'to kuře krákoře běhá po dvoře',
+'ta kačka blátotlačka',
+'ta husa chodí bosa',
+'ten vepř jako pepř',
+'to tele hubou mele',
+'ta kráva mléko dává',
+'ten vůl jako kůl',
+'ty boty do roboty',
+'to děvčátko jak poupátko'
+];
+return years.map((year,i)=>{
+let verse=`Když jsem já sloužil to ${year} léto,
+vysloužil jsem si ${gifts[i]} za to.\n`;
+for(let j=i;j>=0;j--){
+verse+=(j===8?'To děvčátko jak poupátko':
+(j===i?'A ':'a ')+lines[j])+',\n';
+}
+verse+=i===8?
+'má panenka stele postel v komoře.':
+'má panenka pláče doma v komoře.';
+return verse;
+}).join('\n\n');
+})(),
+
 42:`Kočka leze dírou, pes oknem, pes oknem.
 Nebude-li pršet, nezmoknem,
 nebude-li pršet, nezmoknem.
@@ -126,6 +355,34 @@ nebude-li pršet, nezmoknem.
 A když bude pršet, zmokneme, zmokneme.
 Na sluníčku zase uschneme,
 na sluníčku zase uschneme.`,
+
+43:`Měla babka čtyři jabka
+a dědoušek jen dvě.
+Dej mi, babko, jedno jabko,
+budeme mít stejně.
+
+Měl dědoušek, měl kožíšek
+a babička jupku,
+pojď, babičko, na mazurku,
+já si s tebou dupnu!`,
+
+45:`Paci, paci, pacičky,
+táta koupil botičky.
+
+A maminka pásek
+za myší ocásek.
+
+A babička čepičku
+za tu černou slepičku.
+
+A dědeček kabátek
+za těch deset prasátek.
+
+A kmotřička kalhotky
+za dva zlaté dukátky.
+
+A kmotříček kožíšek
+za lískový oříšek.`,
 
 46:`Pec nám spadla, pec nám spadla,
 kdopak nám ji postaví?
@@ -157,6 +414,48 @@ Pejsku náš, co děláš,
 Řekl bych vám, nevím sám,
 hop a skákal dále.`,
 
+50:`Ach synku, synku,
+doma-li jsi?
+Ach synku, synku,
+doma-li jsi?
+Tatíček se ptá, oral-li jsi,
+tatíček se ptá, oral-li jsi.
+
+Oral jsem, oral, ale málo,
+oral jsem, oral, ale málo,
+kolečko se mi polámalo,
+kolečko se mi polámalo.
+
+Když se ti zlámalo, dej ho spravit,
+když se ti zlámalo, dej ho spravit,
+nauč se, synečku, hospodařit,
+nauč se, synečku, hospodařit.
+
+Jak se mám naučit hospodařit,
+jak se mám naučit hospodařit,
+když se mi dílečko nechce dařit,
+když se mi dílečko nechce dařit.`,
+
+51:`Tluče bubeníček, tluče na buben
+a svolává hochy: „Hoši, pojďte ven!
+Zahrajem si na vojáky,
+máme flinty a bodáky.
+Hola, hola, hej,
+nikdo nemeškej!“`,
+
+52:`Jedna, dvě, Honza jde,
+nese pytel mouky,
+máma se raduje,
+že bude péct vdolky.
+
+Máma vdolky nepekla,
+Honza skočil do pekla,
+máma vdolky pekla,
+Honza skočil z pekla.
+
+Zapomněl tam čepici,
+honili ho čertíci.`,
+
 54:`Pásla ovečky v zeleném háječku,
 pásla ovečky v černém lese.
 
@@ -174,9 +473,11 @@ ona že z háje musí ven.
 
 Houfem, ovečky, seberte se všecky,
 houfem, ovečky, seberte se.`
+
 };
 
 const marker="const key='pytlicek-v2';";
+
 if(!html.includes(marker))
 throw new Error('Databáze nenalezena');
 
@@ -199,10 +500,12 @@ ${marker}
 
 const from=html.indexOf("if(page==='Můj pytlíček')t.append(check(");
 const to=html.indexOf("g.append(t)",from);
+
 if(from<0||to<0)
 throw new Error('Kartičky nenalezeny');
 
 html=html.slice(0,from)+`
+
 if(page!=='Můj pytlíček')
 t.append(btn('Zobrazit text',()=>openSong(s)));
 
@@ -235,9 +538,11 @@ right.setAttribute('aria-pressed',favourite);
 
 controls.append(left,right);
 t.append(controls);
+
 `+html.slice(to);
 
 html=html.replace('</style>',`
+
 .card-controls{
 display:flex;
 justify-content:space-between;
@@ -245,6 +550,7 @@ align-items:center;
 width:100%;
 margin-top:auto;
 }
+
 .tile .card-controls button{
 width:44px;
 height:44px;
@@ -255,8 +561,15 @@ border:0;
 background:transparent;
 box-shadow:none;
 }
-.bag-icon{color:#53694d}
-.heart-icon{color:#a34848}
+
+.bag-icon{
+color:#53694d;
+}
+
+.heart-icon{
+color:#a34848;
+}
+
 dialog pre{
 white-space:pre-wrap;
 overflow-wrap:break-word;
@@ -265,9 +578,17 @@ font-size:16px;
 line-height:1.7;
 text-align:center;
 }
+
+dialog p{
+font-size:12px;
+opacity:.75;
+line-height:1.4;
+}
+
 </style>`);
 
-html=html.replace('</footer>',' · v9</footer>');
+html=html.replace('</footer>',' · v10</footer>');
+
 document.open();
 document.write(html);
 document.close();
