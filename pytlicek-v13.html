@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pytlíček písniček</title>
+</head>
+<body>
+<p>Načítám písničky…</p>
+<script>
+async function start(){
+try{
+const r=await fetch('./pytlicek-cz-en.html',{cache:'no-store'});
+if(!r.ok)throw new Error('Soubor nenalezen');
+let html=await r.text();
+
+const names={
+35:'Až já budu velká',
+36:'Cib, cib, cibulenka',
+39:'Jedna, dvě, tři, čtyři, pět, cos to, Janku, cos to sněd?',
+40:'Kalamajka, mik, mik, mik',
+41:'Když jsem já sloužil'
+};
+
+const texts={
+
+3:`Šel zahradník do zahrady,
+s motykou, s motykou.
+Vykopal tam rozmarýnu,
+velikou, velikou.
+
+Nebyla to rozmarýna,
+byl to křen, byl to křen.
+Vyhodil ho zahradníček
+oknem ven, oknem ven.`,
+
+5:`Vařila myšička kašičku
+na zeleném rendlíčku.
+
+Tomu dala,
+tomu ryby,
+tomu raky,
+tomu taky.
+
+A na toho malého nezbylo nic.
+Tak utíkal do komůrky.`,
+
+6:`Běží liška k Táboru,
+nese pytel zázvoru.
+Ježek za ní pospíchá,
+že jí pytel rozpíchá.
+
+Běž, zajíčku, běž za ní,
+pober jí to koření.
+Liška se mu schovala,
+ještě se mu vysmála.`,
+
+7:`Kolo, kolo mlýnský,
+za čtyři rýnský…
+Kolo se nám polámalo,
+mnoho škody nadělalo,
+udělalo bác!
+
+Vezmeme si hoblík, pilku,
+zahrajem si ještě chvilku.
+Až to všechno spravíme,
+tak se tákhle zatočíme.`,
+
+8:`Šla Nanynka do zelí, do zelí, do zelí,
+natrhala lupení, lupeníčka.
+Přišel za ní Pepíček,
+rozšlapal jí košíček.
+Ty, ty, ty, ty, ty, ty,
+ty to budeš platiti.
+
+Já to platit nebudu, nebudu, nebudu,
+radši se dám na vojnu, na vojničku.
+Na vojnu se nedávej,
+truc rodičům nedělej.
+Udělám, udělám,
+na vojnu se přece dám.`,
+
+10:`Utíkej, Káčo, utíkej, utíkej,
+honí tě kocour divokej, divokej,
+honí tě kocour divokej.
+
+Káča utíká, co může, co může,
+kocour ji chytit nemůže, nemůže,
+kocour ji chytit nemůže.`,
+
+11:`Á, bé, cé, dé, kočka přede.
+Kocour motá, pes počítá,
+kolik nití do desíti.`,
+
+12:`Vyletěla holubička ze skály, ze skály,
+probudila modré oči ze spaní,
+probudila modré oči ze spaní.
+
+Kdyby byly modré oči nespaly, nespaly,
+byly by tu holubičku dostaly,
+byly by tu holubičku dostaly, dostaly.
+
+Nebyla to holubička, byl to pták, byl to pták,
+když mně nechceš, má panenko, nechej tak,
+když mně nechceš, má panenko, nechej tak.`,
+
+15:`Na tom pražským mostě,
+rozmarýnka roste,
+žádnej ji tam nezalejvá,
+ona sama roste,
+žádnej ji tam nezalejvá,
+ona sama roste.
+
+Já tam tudy půjdu,
+zalejvat ji budu,
+ona se mi zazelená,
+já ji trhat budu,
+ona se mi zazelená,
+já ji trhat budu.`,
+
+18:`Okolo Hradce,
+v malé zahrádce,
+rostou tam tři růže.
+
+Jedna je červená,
+druhá je bílá,
+třetí kvete modře.
+
+Jedna je červená,
+druhá je bílá,
+třetí kvete modře.`,
+
+19:`Koulelo se, koulelo, červené jablíčko,
+komu ty se dostaneš, má zlatá Ančičko?
+
+Koulely se, koulely dvě naproti sobě,
+komu bych se dostala, než, Jeníčku, tobě.
+
+Komu bych se dostala, než, můj milej, tobě,
+ty jsi hezkej, já taky, šikneme se k sobě.`,
+
+20:`Když jsem husy pásala,
+zimou jsem se třásala.
+
+Teď už husy nepasu
+a zimou se netřasu.`,
+
+21:`Pod naším okýnkem rostou tam dvě růže,
+pod naším okýnkem roste tam štěp.
+
+Jsou na něm jablíčka, trhá je Ančička,
+jsou dobrá, jsou sladká, jsou jako med.`,
+
+24:`Na tý louce zelený,
+pasou se tam jeleni,
+pase je tam mysliveček
+v kamizolce zelený, zelený,
+pase je tam mysliveček
+v kamizolce zelený.
+
+Počkej na mě, má milá,
+zastřelím ti jelena,
+aby se ti zalíbila
+kamizolka zelená, zelená,
+aby se ti zalíbila
+kamizolka zelená.
+
+Počkej na mě, mé srdce,
+zastřelím ti zajíce,
+aby se ti zalíbila
+myslivecká čepice, čepice,
+aby se ti zalíbila
+myslivecká čepice.`,
+
+25:`Jede, jede poštovský panáček,
+jede, jede poštovský pán.
+Vpředu má trubičku,
+vzadu má truhličku,
+jede, jede do Rokycan.
+
+Jede, jede poštovský panáček,
+jede, jede poštovský pán.
+Má vrané koníčky
+a na nich rolničky,
+jede, jede do Rokycan.`,
+
+27:`Byl jednou jeden domeček
+a v tom domečku stoleček
+a na stolečku mistička
+a v té mističce vodička
+a v té vodičce rybička.
+
+Kde je ta ryba?
+Kočka ji snědla.
+
+Kde je ta kočka?
+V lesy se zaběhla.
+
+Kde jsou ty lesy?
+Na prach shořely.
+
+Kde je ten prach?
+Voda ho vzala.
+
+Kde je ta voda?
+Voli ji vypili.
+
+Kde jsou ti voli?
+Páni je snědli.
+
+Kde jsou ti páni?
+Na hřbitově zakopáni.`,
+
+28:`Zlatá brána otevřená,
+zlatým klíčem odemčená.
+Kdo do ní vejde,
+tomu hlava sejde.
+Ať je to ten nebo ten,
+praštíme ho koštětem.`,
+
+30:`Travička zelená, to je moje potěšení.
+Travička zelená, to je moje peřina.
+Když si smyslím, na ni lehnu.
+Když si smyslím, na ni sednu.
+Travička zelená, to je moje peřina.
+
+Travička zelená, to je moje potěšení.
+Travička zelená, to je moje peřina.
+Jen se zjara začne pučit,
+nechci já se doma učit.
+Travička zelená, to je moje peřina.`,
+
+31:`Holka modrooká, nesedávej u potoka,
+holka modrooká, nesedávej tam.
+
+V potoce se voda točí, podemele tvoje oči,
+holka modrooká, nesedávej tam.
+
+V potoce je velká voda, vezme-li tě, bude škoda,
+holka modrooká, nesedávej tam.
+
+V potoce je hastrmánek, zatahá tě za copánek,
+holka modrooká, nesedávej tam.`,
+
+32:`Houpy, houpy,
+kočka snědla kroupy.
+Koťata se hněvala,
+že jim taky nedala.`,
+
+33:`Já mám koně, vraný koně, to jsou koně mí,
+já mám koně, vraný koně, to jsou koně mí.
+Když já jim dám ovsa, oni skáčou hopsa,
+já mám koně, vraný koně, to jsou koně mí.
+
+Já mám koně, vraný koně, to jsou koně mí,
+já mám koně, vraný koně, to jsou koně mí.
+Když já jim dám obroku, oni skáčou do skoku,
+já mám koně, vraný koně, to jsou koně mí.
+
+Já mám koně, vraný koně, to jsou koně mí,
+já mám koně, vraný koně, to jsou koně mí.
+Když já jim dám jetele, oni skáčou vesele,
+já mám koně, vraný koně, to jsou koně mí.
+
+Já mám koně, vraný koně, to jsou koně mí,
+když já jim dám jetele, oni skáčou vesele,
+já mám koně, vraný koně, to jsou koně mí,
+to jsou koně mí, to jsou koně mí.`,
+
+34:`Já do lesa nepojedu, já do lesa nepůjdu,
+kdyby na mě hajný přišel, on by mě vzal sekeru.
+
+Sekera je za dva zlatý a topůrko za tolar,
+kdyby na mě hajný přišel, on by mně to všecko vzal.`,
+
+35:`Až já budu velká, bude ze mě selka,
+přijďte k nám, já vám dám plný krajáč mléka,
+přijďte k nám, já vám dám plný krajáč mléka.
+
+Kyselého nemám, sladkého vám nedám,
+běžte pryč, běžte pryč, já vás ani neznám,
+běžte pryč, běžte pryč, já vás ani neznám.`,
+
+36:`Cib, cib, cibulenka,
+mak, mak, makulenka.
+
+Když jsem byla maličká,
+chovala mě matička,
+a teď, když jsem veliká,
+musím chovat Jeníka.`,
+
+37:['sejou','roste','kvete','lámou','melou','jedí'].map(v=>
+`Čížečku, čížečku, ptáčku maličký,
+pověz mi, čížečku, jak ${v} mák?
+Aj tak, tak ${v} mák, aj tak, tak ${v} mák,
+aj tak, tak ${v} mák, tak ${v} mák.`
+).join('\n\n'),
+
+38:`Foukej, foukej, větříčku,
+shoď mi jednu hruštičku.
+
+Shoď mi jednu nebo dvě,
+budou sladké obě dvě.`,
+
+40:`Kalamajka, mik, mik, mik,
+oženil se kominík,
+vzal si ženu Elišku
+v roztrhaném kožíšku.
+
+Kalamajka pěkná věc,
+když je zima, šup za pec,
+když je teplo, šup dolů,
+kalamajku tancuju.`,
+
+41:(()=>{
+const years=[
+'první','druhé','třetí','čtvrté',
+'páté','šesté','sedmé','osmé','deváté'
+];
+const gifts=[
+'kuřátko','kachničku','husičku',
+'vepříka','telátko','kravičku',
+'volečka','botičky','panenku'
+];
+const lines=[
+'to kuře krákoře běhá po dvoře',
+'ta kačka blátotlačka',
+'ta husa chodí bosa',
+'ten vepř jako pepř',
+'to tele hubou mele',
+'ta kráva mléko dává',
+'ten vůl jako kůl',
+'ty boty do roboty',
+'to děvčátko jak poupátko'
+];
+return years.map((year,i)=>{
+let verse=`Když jsem já sloužil to ${year} léto,
+vysloužil jsem si ${gifts[i]} za to.\n`;
+for(let j=i;j>=0;j--){
+verse+=(j===8?'To děvčátko jak poupátko':
+(j===i?'A ':'a ')+lines[j])+',\n';
+}
+verse+=i===8?
+'má panenka stele postel v komoře.':
+'má panenka pláče doma v komoře.';
+return verse;
+}).join('\n\n');
+})(),
+
+42:`Kočka leze dírou, pes oknem, pes oknem.
+Nebude-li pršet, nezmoknem,
+nebude-li pršet, nezmoknem.
+
+A když bude pršet, zmokneme, zmokneme.
+Na sluníčku zase uschneme,
+na sluníčku zase uschneme.`,
+
+43:`Měla babka čtyři jabka
+a dědoušek jen dvě.
+Dej mi, babko, jedno jabko,
+budeme mít stejně.
+
+Měl dědoušek, měl kožíšek
+a babička jupku,
+pojď, babičko, na mazurku,
+já si s tebou dupnu!`,
+
+45:`Paci, paci, pacičky,
+táta koupil botičky.
+
+A maminka pásek
+za myší ocásek.
+
+A babička čepičku
+za tu černou slepičku.
+
+A dědeček kabátek
+za těch deset prasátek.
+
+A kmotřička kalhotky
+za dva zlaté dukátky.
+
+A kmotříček kožíšek
+za lískový oříšek.`,
+
+46:`Pec nám spadla, pec nám spadla,
+kdopak nám ji postaví?
+Starý pecař není doma
+a mladý to neumí.
+
+Pošleme si pro kováře,
+ten má velké kladivo,
+dá do toho čtyři rány
+a už je to hotovo.`,
+
+48:`Prší, prší, jen se leje,
+kam koníčky pojedeme?
+Pojedeme na luka,
+až kukačka zakuká.
+
+Kukačka už zakukala,
+má panenka zaplakala,
+kukačko, už nekukej,
+má panenko, neplakej.`,
+
+49:`Skákal pes přes oves,
+přes zelenou louku.
+Šel za ním myslivec,
+péro na klobouku.
+
+Pejsku náš, co děláš,
+že tak vesel skáčeš?
+Řekl bych vám, nevím sám,
+hop a skákal dále.`,
+
+50:`Ach synku, synku,
+doma-li jsi?
+Ach synku, synku,
+doma-li jsi?
+Tatíček se ptá, oral-li jsi,
+tatíček se ptá, oral-li jsi.
+
+Oral jsem, oral, ale málo,
+oral jsem, oral, ale málo,
+kolečko se mi polámalo,
+kolečko se mi polámalo.
+
+Když se ti zlámalo, dej ho spravit,
+když se ti zlámalo, dej ho spravit,
+nauč se, synečku, hospodařit,
+nauč se, synečku, hospodařit.
+
+Jak se mám naučit hospodařit,
+jak se mám naučit hospodařit,
+když se mi dílečko nechce dařit,
+když se mi dílečko nechce dařit.`,
+
+51:`Tluče bubeníček, tluče na buben
+a svolává hochy: „Hoši, pojďte ven!
+Zahrajem si na vojáky,
+máme flinty a bodáky.
+Hola, hola, hej,
+nikdo nemeškej!“`,
+
+52:`Jedna, dvě, Honza jde,
+nese pytel mouky,
+máma se raduje,
+že bude péct vdolky.
+
+Máma vdolky nepekla,
+Honza skočil do pekla,
+máma vdolky pekla,
+Honza skočil z pekla.
+
+Zapomněl tam čepici,
+honili ho čertíci.`,
+
+53:`Hlava, ramena, kolena, palce,
+kolena, palce, kolena, palce.
+Hlava, ramena, kolena, palce,
+oči, uši, pusa, nos!`,
+
+54:`Pásla ovečky v zeleném háječku,
+pásla ovečky v černém lese.
+
+Já na ni: dupy, dupy, dup,
+ona zas: cupy, cupy, cup.
+
+Houfem, ovečky, seberte se všecky,
+houfem, ovečky, seberte se.
+
+Pásla ovečky v zeleném háječku,
+pásla ovečky v černém lese.
+
+Já na ni: pomaloučku jen,
+ona že z háje musí ven.
+
+Houfem, ovečky, seberte se všecky,
+houfem, ovečky, seberte se.`
+
+};
+
+Object.assign(texts,{"1": "Meleme, meleme kávu,\npro dědka a bábu,\njedno zrnko pryč.\n\nMeleme, meleme kávu,\npro dědka a bábu,\njedno zrnko pryč.\nA už není nic.", "9": "Mámo, táto, v komoře je myš.\nPošleme tam kocoura,\nten tu myšku vyšťourá.\nMámo, táto, už tam není nic.", "13": "Pekař peče housky,\nuždibuje kousky.\nPekařka mu pomáhá,\nuždibují oba dva.\n\nNeuždibuj kousky,\nbudou malé housky,\nkdyž to pekař udělá,\nje to velká ostuda.", "14": "Spadla lžička do kafíčka,\nudělala žbluňk.\n\nSeděly tam dvě panenky,\nmezi nimi špunt!\n\nSeděli tam čtyři páni,\nmezi nimi lump!", "16": "Had leze z díry,\nvystrkuje kníry,\nbába se ho lekla,\nna kolena klekla.\n\nNic se, bábo, nelekej,\nna kolena neklekej.\nJá jsem přece hodný had,\njá mám všechny lidi rád.", "17": "Žába skáče po blátě,\nkoupíme jí na gatě.\nNa jaké, na jaké?\nNa zelené strakaté.\n\nŽába skáče k rybníčku,\nkoupíme jí sukničku.\nZ rákosí, z rákosí,\naž si gatě obnosí.", "23": "Ententýky, dva špalíky,\nčert vyletěl z elektriky,\nbez klobouku, bos,\nnatloukl si nos!\n\nBoule byla veliká\njako celá Afrika.\nVšichni čerti plakali,\nhrobeček mu kopali,\na ten jeden neplakal,\nprotože se pokakal!", "26": "Oženil se mraveneček,\nvzal si ženu mušku.\nPosadil ji na lavičku,\ndal jí cucat hrušku.\n\nPostavil ji vedle vrby,\naby pěkně stála,\ndal jí housle do ručičky,\naby si tam hrála.", "29": "Zajíček v své jamce sedí sám, sedí sám,\nubožáčku, co je ti, že nemůžeš skákati?\nChutě skoč, chutě skoč a vyskoč!"});
+Object.assign(texts,{"39": "Jedna, dvě, tři, čtyři, pět,\ncos to, Janku, cos to sněd?\n\nBrambory pečený,\nbyly málo maštěný,\nbrambory pečený,\nbyly málo maštěný.\n\nCo děláte, sedláci,\nco to máte za práci?\n\nVozíme kamení\nna to naše stavení.\nVozíme kamení\nna to naše stavení.\n\nJedna, dvě, tři, čtyři, pět,\ncos to, Janku, cos to sněd?\n\nBrambory pečený,\nbyly málo maštěný,\nbrambory pečený,\nbyly málo maštěný."});
+const marker="const key='pytlicek-v2';";
+
+if(!html.includes(marker))
+throw new Error('Databáze nenalezena');
+
+html=html.replace(marker,`
+const correctedNames=${JSON.stringify(names)};
+const lyrics=${JSON.stringify(texts)};
+
+for(const s of songs){
+if(correctedNames[s.id])
+s.name=correctedNames[s.id];
+
+s.text=lyrics[s.id]||'';
+s.author=lyrics[s.id]?'Česká lidová':'';
+s.source=lyrics[s.id]?'Tradiční znění – uživatelská verze':'';
+s.rights=lyrics[s.id]?'Lidová tvorba':'K ověření';
+if([1,9,13,14,16,17,23,26,29,53].includes(s.id)){s.author='';s.source='Uživatelská verze – původ k ověření';s.rights='K ověření';}if(s.id===53){s.author='';s.source='Česká verze – původ překladu k ověření';s.rights='K ověření';}
+}
+
+${marker}
+`);
+
+const aboutCS = "<h2>O projektu</h2><h3>Jak vznikl Pytlíček písniček?</h3><p>Jsem česká maminka žijící v Anglii. Po narození své dcery jsem si začala více uvědomovat, jak důležité je pro mě předávat jí nejen český jazyk, ale také naši kulturu, tradice, písničky a říkanky, se kterými jsem sama vyrůstala.</p><p>Při životě v zahraničí však nemám tak snadný přístup k českým dětským knihám, zpěvníkům a dalším materiálům.</p><p>Původně jsem chtěla pro svou dceru vytvořit skutečný látkový pytlíček plný ilustrovaných kartiček s písničkami a říkankami. Kartičky jsem plánovala vytisknout, vystřihnout a používat při našem společném zpívání. Jako maminka jsem však zjistila, že najít čas na jejich výrobu není vždy jednoduché. A tak vznikla digitální podoba Pytlíčku písniček.</p><p>Z původně osobního projektu pro mou dceru se postupně stala pomůcka, o kterou bych se ráda podělila i s ostatními rodinami.</p><h3>Cíl projektu</h3><p>Cílem Pytlíčku písniček je podpořit rodiče, prarodiče a další pečující osoby ve společném zpívání, hraní a aktivním trávení času s dětmi.</p><p>Pytlíček nabízí přehlednou a snadno dostupnou sbírku ilustrovaných písniček a říkanek. Pomáhá s výběrem písniček, připomíná zapomenuté texty a umožňuje objevovat nové písničky hravou formou.</p><p>Zároveň je jeho cílem pomáhat zachovávat tradiční písničky a říkanky a předávat je dalším generacím.</p><h3>Proč je zpívání dětem důležité?</h3><p>Zpívání není pouze formou zábavy. Již od narození může být přirozenou součástí zdravého vývoje dítěte, jeho učení a komunikace s okolím.</p><p>Společné zpívání a říkanky mohou podporovat:</p><ul><li><b>Rozvoj řeči a slovní zásoby</b> – děti se seznamují se zvuky, slovy, rytmem a melodií jazyka.</li><li><b>Komunikační schopnosti</b> – zpívání vytváří příležitosti k navazování očního kontaktu, napodobování, reakcím na hlas a postupnému zapojování do komunikace.</li><li><b>Paměť a pozornost</b> – opakování známých písniček pomáhá dětem rozpoznávat a předvídat slova, zvuky a jednotlivé části písně.</li><li><b>Pohybový vývoj a koordinaci</b> – písničky doprovázené gesty, tleskáním a pohybem pomáhají procvičovat motorické schopnosti.</li><li><b>Emoční vývoj</b> – známý hlas a melodie mohou dítěti pomoci se zklidněním a navodit pocit bezpečí.</li><li><b>Citové pouto</b> – společné zpívání vytváří příležitosti k blízkosti, vzájemné pozornosti a budování vztahu mezi dítětem a rodičem.</li><li><b>Předpoklady pro pozdější čtení a učení</b> – říkanky a rytmické písničky pomáhají dětem vnímat zvukovou strukturu slov a jazyka.</li></ul><p>Opakování je přirozenou součástí dětského učení. I když dítě slyší stejnou písničku mnohokrát, postupně si osvojuje její rytmus, slova, pohyby a význam.</p><p>Není přitom důležité, zda rodič umí dokonale zpívat. Důležitá je především jeho přítomnost, hlas, pozornost a vzájemná interakce s dítětem.</p><p>Zpívat můžeme kdykoliv během dne – při přebalování, koupání, oblékání, hraní, na procházce nebo před spaním.</p><h3>Podpora vícejazyčných rodin</h3><p>Pytlíček písniček vzniká také s ohledem na vícejazyčné rodiny a rodiny, které vychovávají své děti mimo rodnou zemi.</p><p>Písničky a říkanky představují přirozený způsob, jak děti seznamovat s jazykem, kulturou a tradicemi jejich rodičů. Mohou pomáhat udržovat vztah k rodnému jazyku i v prostředí, kde dítě každodenně slýchá jiný jazyk.</p><p>Proto je aplikace dostupná v českém a anglickém rozhraní.</p><p>Cílem je umožnit všem členům vícejazyčné rodiny zapojit se do společného zpívání a sdílet tradice bez ohledu na jazykové rozdíly.</p><h3>Pomůcka pro rodiče, nikoliv aplikace pro děti</h3><p>Pytlíček písniček není vytvořen za účelem zabavování dětí před obrazovkou. Je určen především rodičům a dalším pečujícím osobám jako praktická pomůcka pro společné aktivity.</p><p>Jeho účelem je usnadnit výběr písničky, připomenout její text a inspirovat ke společnému zpívání, pohybu a hraní.</p><p>Technologie zde slouží jako pomocník, nikoliv jako náhrada osobního kontaktu, komunikace a společně stráveného času.</p><h3>Autorská práva</h3><p>Sbírka obsahuje tradiční lidové písničky a říkanky i některá autorská díla.</p><p>U písniček a říkanek, jejichž texty podléhají autorskoprávní ochraně nebo u nichž dosud nebyl právní status spolehlivě ověřen, nemusí být úplné texty dostupné.</p><p>Projekt respektuje práva původních autorů a usiluje o zachování tradiční lidové tvorby.</p><h3>Pomozte rozšířit Pytlíček</h3><p>Znáte písničku nebo říkanku, která ve sbírce chybí? Máte vlastní oblíbenou verzi tradiční písničky nebo návrh na vylepšení aplikace?</p><p>Budu ráda za vaše podněty a návrhy, které mohou pomoci projekt dále rozvíjet a uchovávat písničky a říkanky pro další generace.</p><p><b>Autor projektu: Kristýna Staňková</b></p>";
+const aboutEN = "<h2>About the project</h2><h3>How the Song Bag began</h3><p>I am a Czech mum living in England. After my daughter was born, I became increasingly aware of how important it is to pass on not only the Czech language but also our culture, traditions, songs and nursery rhymes that I grew up with.</p><p>Living abroad, however, means that I do not have such easy access to Czech children's books, songbooks and other resources.</p><p>Originally, I wanted to make a real cloth bag filled with illustrated song and rhyme cards for my daughter. I planned to print and cut out the cards and use them when singing together. As a mum, I found that making time for this was not always easy. That is how the digital Song Bag came about.</p><p>What began as a personal project for my daughter gradually became a resource I would like to share with other families.</p><h3>Purpose of the project</h3><p>The Song Bag aims to encourage parents, grandparents and other caregivers to sing, play and spend active time with children.</p><p>It offers an accessible collection of illustrated songs and nursery rhymes, helping families choose songs, remember forgotten lyrics and discover new ones through play.</p><p>It also aims to preserve traditional songs and rhymes for future generations.</p><h3>Why singing matters</h3><p>Singing is more than entertainment. From birth, it can be a natural part of children's development, learning and communication.</p><p>Singing and rhymes together can support:</p><ul><li><b>Language and vocabulary</b> – discovering sounds, words, rhythm and melody.</li><li><b>Communication</b> – opportunities for eye contact, imitation, responding to voices and taking part in communication.</li><li><b>Memory and attention</b> – repetition helps children recognise and anticipate familiar words and sounds.</li><li><b>Movement and coordination</b> – gestures, clapping and movement help practise motor skills.</li><li><b>Emotional development</b> – familiar voices and melodies can help children settle and feel secure.</li><li><b>Bonding</b> – singing creates opportunities for closeness, shared attention and connection.</li><li><b>Foundations for reading and learning</b> – rhythmic songs and rhymes help children notice the sound structure of language.</li></ul><p>Repetition is a natural part of learning. Hearing a familiar song many times helps children gradually learn its rhythm, words, movements and meaning.</p><p>Parents do not need to sing perfectly. What matters is their presence, voice, attention and interaction with their child.</p><p>You can sing at any time of day: during nappy changes, baths, getting dressed, playing, walks or bedtime.</p><h3>Supporting multilingual families</h3><p>The Song Bag is also designed with multilingual families and families raising children outside their home country in mind.</p><p>Songs and rhymes offer a natural way to introduce children to their parents' language, culture and traditions, even when they hear another language every day.</p><p>The app therefore offers Czech and English interfaces.</p><p>The aim is to help all family members join in singing and sharing traditions, regardless of language differences.</p><h3>A resource for parents, not an app for children</h3><p>The Song Bag is not designed to entertain children in front of a screen. It is primarily a practical resource for parents and caregivers to use in shared activities.</p><p>It helps you choose a song, remember its lyrics and find inspiration for singing, movement and play together.</p><p>Technology is a tool, not a replacement for personal contact, communication and time together.</p><h3>Copyright</h3><p>The collection includes traditional folk songs and rhymes as well as some authored works.</p><p>Full lyrics may be unavailable where copyright applies or the legal status has not been reliably established.</p><p>The project respects authors' rights and aims to preserve traditional folk material.</p><h3>Help expand the Song Bag</h3><p>Do you know a song or rhyme missing from the collection? Do you have a favourite version of a traditional song or a suggestion for improving the app?</p><p>I welcome suggestions that can help develop the project and preserve songs and rhymes for future generations.</p><p><b>Project creator: Kristýna Staňková</b></p>";
+const aStart=html.indexOf("if(page==='O projektu'){");
+const aEnd=html.indexOf("main.append(el('h2',tr(page)))",aStart);
+if(aStart<0||aEnd<0)throw new Error('About section not found');
+html=html.slice(0,aStart)+"if(page==='O projektu'){const article=el('article',undefined,'project-copy');article.innerHTML=lang==='en'?"+JSON.stringify(aboutEN)+":"+JSON.stringify(aboutCS)+";main.append(article);return}"+html.slice(aEnd);
+html=html.replace("if(s.author)detail.append(el('p',(lang==='en'?'Author: ':'Autor: ')+s.author));if(s.source)detail.append(el('p',(lang==='en'?'Source: ':'Zdroj: ')+s.source));", "if(s.id===47)detail.append(el('p','Josef Kožíšek')); ");
+
+const from=html.indexOf("if(page==='Můj pytlíček')t.append(check(");
+const to=html.indexOf("g.append(t)",from);
+
+if(from<0||to<0)
+throw new Error('Kartičky nenalezeny');
+
+html=html.slice(0,from)+`
+
+if(page!=='Můj pytlíček'){if(s.text)t.append(btn('Zobrazit text',()=>openSong(s)));else t.append(el('small',lang==='en'?'Lyrics unavailable':'Text zatím není dostupný','muted'));}
+
+let controls=el('div',undefined,'card-controls');
+let included=!state.excluded.includes(s.id);
+let favourite=state.favorites.includes(s.id);
+
+let left=btn(included?'✓':'+',()=>{
+toggle('excluded',s.id,included);
+fill();
+},'bag-icon');
+
+let right=btn(favourite?'♥':'♡',()=>{
+toggle('favorites',s.id,!favourite);
+fill();
+},'heart-icon');
+
+left.title=lang==='en'?
+(included?'Remove from bag':'Add to bag'):
+(included?'Vyřadit z pytlíčku':'Přidat do pytlíčku');
+
+right.title=lang==='en'?
+(favourite?'Remove from favourites':'Add to favourites'):
+(favourite?'Odebrat z oblíbených':'Přidat do oblíbených');
+
+left.setAttribute('aria-label',left.title);
+right.setAttribute('aria-label',right.title);
+left.setAttribute('aria-pressed',included);
+right.setAttribute('aria-pressed',favourite);
+
+controls.append(left,right);
+t.append(controls);
+
+`+html.slice(to);
+
+html=html.replace('</style>',`
+
+.card-controls{
+display:flex;
+justify-content:space-between;
+align-items:center;
+width:100%;
+margin-top:auto;
+}
+
+.tile .card-controls button{
+width:44px;
+height:44px;
+font-size:30px;
+line-height:1;
+padding:0;
+border:0;
+background:transparent;
+box-shadow:none;
+}
+
+.bag-icon{
+color:#53694d;
+}
+
+.heart-icon{
+color:#a34848;
+}
+
+dialog pre{
+white-space:pre-wrap;
+overflow-wrap:break-word;
+font-family:inherit;
+font-size:16px;
+line-height:1.7;
+text-align:center;
+}
+
+dialog p{
+font-size:12px;
+opacity:.75;
+line-height:1.4;
+}
+
+</style>`);
+
+html=html.replace('</style>',".bag-stage{position:relative;width:min(280px,78vw);margin:12px auto}.bag-heading{text-align:center;margin:18px 0 8px}.magic-bag{display:block;width:100%;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;cursor:pointer;transform-origin:50% 85%}.magic-bag svg{display:block;width:100%;height:auto;overflow:visible}.magic-bag:disabled{opacity:1}.bag-hint{font-style:italic;color:#80745e;text-align:center}.mouth{opacity:0;transition:opacity .25s}.rope{transition:transform .3s,opacity .3s}.opening .mouth{opacity:1}.opening .rope{transform:translate(22px,14px);opacity:.3}.shaking{animation:bagShake .65s ease-in-out}.flying-card{position:absolute;z-index:5;width:44%;left:28%;top:12%;background:#fffdf6;border:1px solid #c5b89b;border-radius:10px;padding:5px;pointer-events:none;animation:flyCard .85s ease-out forwards}.flying-card img{width:100%;display:block;border-radius:5px}@keyframes bagShake{0%,100%{transform:rotate(0)}15%,45%,75%{transform:rotate(-8deg)}30%,60%,90%{transform:rotate(8deg)}}@keyframes flyCard{from{opacity:0;transform:translateY(45px) scale(.3)}to{opacity:1;transform:translateY(-85px) scale(1.1)}}@media(prefers-reduced-motion:reduce){.shaking,.flying-card{animation:none}}"+'</style>');
+html=html.replace('render();</scr'+'ipt>',"function animateBag(){\n if(page!=='Losování')return;\n const old=[...main.querySelectorAll('button')].find(b=>b.textContent===tr('Vylosovat kartičku'));\n if(!old)return;\n const hero=main.querySelector('.hero'), stage=el('div',undefined,'bag-stage'), bag=el('button',undefined,'magic-bag');\n bag.type='button';bag.setAttribute('aria-label',tr('Vylosovat kartičku'));\n bag.innerHTML=`<svg viewBox=\"0 0 300 280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"linen\"><stop stop-color=\"#ad9069\"/><stop offset=\".45\" stop-color=\"#eadabd\"/><stop offset=\"1\" stop-color=\"#b49a72\"/></linearGradient><pattern id=\"weave\" width=\"3\" height=\"3\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 0H3 M0 0V3\" stroke=\"#89714f\" stroke-width=\".4\" opacity=\".25\"/></pattern><path id=\"shape\" d=\"M92 74 Q69 48 72 25 Q92 36 111 23 Q130 36 150 24 Q170 36 190 23 Q209 35 228 25 Q230 49 208 74 C213 110 266 153 265 211 Q263 263 150 264 Q37 263 35 211 C34 153 87 110 92 74Z\"/></defs><ellipse cx=\"150\" cy=\"268\" rx=\"106\" ry=\"10\" fill=\"#8d795a\" opacity=\".15\"/><use href=\"#shape\" fill=\"url(#linen)\" stroke=\"#ae946e\"/><use href=\"#shape\" fill=\"url(#weave)\"/><ellipse class=\"mouth\" cx=\"150\" cy=\"30\" rx=\"76\" ry=\"15\" fill=\"#776047\" stroke=\"#ae946e\" stroke-width=\"4\"/><g class=\"rope\" stroke=\"#816747\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M95 72 Q150 86 205 72 M94 79 Q150 93 207 79 M204 77 C268 25 274 92 208 78 C265 131 265 147 207 80\"/></g><g fill=\"#53694d\" text-anchor=\"middle\" font-family=\"Georgia\"><text x=\"150\" y=\"151\" font-size=\"33\">♫</text><text x=\"150\" y=\"184\" font-size=\"25\">Pytlíček</text><text x=\"150\" y=\"212\" font-size=\"25\">písniček</text><text x=\"150\" y=\"239\" font-size=\"18\" fill=\"#a65c48\">❧ ❀ ❧</text></g></svg>`;\n stage.append(bag);\n if(!current&&hero){hero.replaceWith(el('h2',tr('Co si dnes zazpíváme?'),'bag-heading'));main.querySelector('.bag-heading').after(stage);}else old.before(stage);\n stage.after(el('p',lang==='en'?'Tap the bag to draw a card.':'Ťukni na pytlíček a vylosuj si kartičku.','bag-hint'));old.remove();\n bag.onclick=()=>{if(bag.disabled)return;const choices=available().filter(s=>!current||s.id!==current.id||state.back);if(!choices.length){draw();return;}const picked=choices[Math.floor(Math.random()*choices.length)];bag.disabled=true;bag.classList.add('shaking');setTimeout(()=>{if(!stage.isConnected)return;bag.classList.remove('shaking');bag.classList.add('opening');const flying=el('div',undefined,'flying-card');flying.append(image(picked));stage.append(flying);},650);setTimeout(()=>{if(!stage.isConnected)return;finish();current=picked;state.back=false;save();render();},1500);};\n}\nconst baseRender=render;render=function(){baseRender();if(page==='Losování'&&current){const hero=main.querySelector('.hero');const old=[...main.querySelectorAll('button')].find(b=>b.textContent===tr('Vylosovat kartičku'));if(old)old.remove();if(hero){hero.classList.add('drawn-card');const close=btn('×',()=>{finish();render();},'close-card');close.setAttribute('aria-label',lang==='en'?'Close card':'Zavřít kartičku');hero.prepend(close);if(!current.text){const b=[...hero.querySelectorAll('button')].find(b=>b.textContent===tr('Zobrazit text'));if(b)b.replaceWith(el('small',lang==='en'?'Lyrics unavailable':'Text zatím není dostupný','muted'));}}}else animateBag();};render();"+'</scr'+'ipt>');
+html=html.replace('</style>',`.drawn-card{position:relative;max-width:340px;margin:12px auto}.drawn-card .close-card{position:absolute;right:8px;top:8px;z-index:8;font-size:26px;padding:4px 12px}.drawn-card img{max-height:250px;object-fit:contain}.project-copy{line-height:1.65}.project-copy h3{margin-top:24px}</style>`);
+html=html.replace('</footer>',' · v13 · <a href="https://github.com/kkristynas/Pytlicek-pisnicek" target="_blank" rel="noopener">Admin / GitHub</a></footer>');
+
+document.open();
+document.write(html);
+document.close();
+
+}catch(e){
+document.body.textContent=e.message;
+}
+}
+start();
+</script>
+</body>
+</html>
